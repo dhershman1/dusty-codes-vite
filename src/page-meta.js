@@ -16,8 +16,12 @@ export const pageMeta = {
     title: 'Dusty Codes - Skills',
     description: defaultDescription
   },
+  '/apps': {
+    title: 'Dusty Codes - Apps',
+    description: 'Full applications built by Dustin Hershman, including Con-Goer and Rebloom.'
+  },
   '/projects': {
-    title: 'Dusty Codes - Projects',
+    title: 'Dusty Codes - Open Source',
     description: defaultDescription
   },
   '/experience': {
