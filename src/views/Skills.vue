@@ -109,7 +109,7 @@ const mainSkills = [
   }, {
     name: 'TypeScript',
     icon: TypescriptIcon,
-    note: 'Used at Axuall and Activated Insights, and for the type definitions in my open source libraries'
+    note: 'Used at Activated Insights and Axuall, mentored my team on it at Olive AI, and use it for the types in my open source libraries'
   }, {
     name: 'Vue',
     icon: VuejsIcon,
@@ -133,6 +133,14 @@ const mainSkills = [
       { name: 'Tap Junit', url: 'https://github.com/dhershman1/tap-junit' }
     ]
   }, {
+    name: 'Ruby',
+    icon: RubyIcon,
+    note: 'Rails APIs and background jobs at Activated Insights'
+  }, {
+    name: 'Python',
+    icon: PythonIcon,
+    note: 'Job queues and credential checks at Axuall'
+  }, {
     name: 'PostgreSQL',
     icon: PostgresqlIcon,
     projects: [
@@ -146,8 +154,6 @@ const otherSkills = [
     title: 'Also comfortable with',
     skills: [
       { name: 'React', icon: ReactIcon },
-      { name: 'Python', icon: PythonIcon },
-      { name: 'Ruby', icon: RubyIcon },
       { name: 'MySQL', icon: MysqlIcon },
       { name: 'HTML', icon: Html5Icon },
       { name: 'CSS', icon: Css3Icon }

@@ -14,7 +14,7 @@ export const pageMeta = {
   },
   '/skills': {
     title: 'Dusty Codes - Skills',
-    description: 'What Dustin Hershman works with most, including JavaScript, TypeScript, Vue, Elm, Node.js, and PostgreSQL, and where those skills have been used.'
+    description: 'What Dustin Hershman works with most, including JavaScript, TypeScript, Vue, Elm, Node.js, Ruby, Python, and PostgreSQL, and where those skills have been used.'
   },
   '/apps': {
     title: 'Dusty Codes - Apps',
