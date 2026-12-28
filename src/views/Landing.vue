@@ -83,11 +83,11 @@ figure img {
 }
 
 .typed-text {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .blinking-cursor {
-  font-size: 18px;
+  font-size: 1.125rem;
   -webkit-animation: 1s blink step-end infinite;
   -moz-animation: 1s blink step-end infinite;
   -ms-animation: 1s blink step-end infinite;
@@ -123,8 +123,8 @@ figure img {
   }
 
   .landing__image img {
-    height: 300px;
-    width: 300px;
+    height: 18.75rem;
+    width: 18.75rem;
   }
 }
 </style>

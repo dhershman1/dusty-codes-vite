@@ -27,7 +27,7 @@ figure {
 }
 
 figure img {
-  height: 300px;
+  height: 18.75rem;
 }
 
 .about__text {
@@ -40,7 +40,7 @@ figure img {
 }
 
 .about p {
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 @media screen and (max-width: 768px) {
@@ -49,7 +49,7 @@ figure img {
   }
 
   figure img {
-    width: 300px;
+    width: 18.75rem;
   }
 
   .about__text article {
