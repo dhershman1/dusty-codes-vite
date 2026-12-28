@@ -1,7 +1,7 @@
 <template>
   <section class="portfolio">
     <h2 class="txt-center amatic-sc-bold">
-      Projects
+      Open Source
     </h2>
     <div class="card-container">
       <card
@@ -47,7 +47,7 @@ const projects = [
     icon: 'github',
     badges: [{
       badge: 'https://img.shields.io/github/stars/dhershman1/kyanite?style=flat-square',
-      link: 'https://github.com/dhershman1/vue-debounce'
+      link: 'https://github.com/dhershman1/kyanite'
     }, {
       badge: 'https://img.shields.io/npm/dm/kyanite.svg?style=flat-square',
       link: 'https://www.npmjs.com/package/kyanite'
@@ -129,6 +129,6 @@ const projects = [
   margin-top: 1rem;
 }
 .summary {
-  max-width: 300px;
+  max-width: 18.75rem;
 }
 </style>

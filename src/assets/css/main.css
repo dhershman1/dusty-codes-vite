@@ -64,16 +64,16 @@ h2 {
 }
 
 h1.amatic-sc-bold {
-  font-size: 60px;
+  font-size: 3.75rem;
 }
 
 h2.amatic-sc-bold {
-  font-size: 50px;
+  font-size: 3.125rem;
   color: var(--accent);
 }
 
 p {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 a {
@@ -99,11 +99,9 @@ a:hover {
 }
 
 footer {
-  position: fixed;
   display: flex;
   align-items: center;
   gap: 1rem;
-  bottom: 0;
 }
 
 .skills {
@@ -131,11 +129,11 @@ footer {
 
 @media screen and (max-width: 768px) {
   h1.amatic-sc-bold {
-    font-size: 40px;
+    font-size: 2.5rem;
   }
 
   h2.amatic-sc-bold {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
 
   .skills {
@@ -144,6 +142,5 @@ footer {
 
   footer {
     flex-direction: column;
-    position: relative;
   }
 }

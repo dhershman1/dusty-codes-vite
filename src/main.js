@@ -4,6 +4,7 @@ import { MotionPlugin } from '@vueuse/motion'
 import router from './router'
 import App from './App.vue'
 
+import '@fontsource/amatic-sc/latin-700.css'
 import './assets/css/main.css'
 import './assets/css/cards.css'
 import './assets/css/grid.css'

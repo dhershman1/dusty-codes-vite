@@ -1,7 +1,7 @@
 .btn {
   padding: 0.2rem 1rem;
-  border-radius: 6px;
-  font-size: 16px;
+  border-radius: 0.375rem;
+  font-size: 1rem;
   outline: none;
   font-weight: 400;
   text-align: center;
@@ -12,7 +12,7 @@
 }
 
 .btn--sm {
-  font-size: 14px;
+  font-size: 0.875rem;
   padding: 0.5rem;
 }
 

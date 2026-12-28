@@ -18,23 +18,25 @@ header {
 
 .nav-content {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  padding: 10px 30px;
+  padding: 0.625rem 1.875rem;
   align-items: center;
 }
 
 .nav-items {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .nav-items li {
-  padding: 0 10px;
+  padding: 0 0.625rem;
 }
 
 @media (prefers-color-scheme: light) {
@@ -50,31 +52,51 @@ header {
 @media screen and (max-width: 768px) {
 
   .nav-menu {
-    padding-top: 10px;
+    padding-top: 0.625rem;
     position: absolute;
     width: 100%;
   }
 
-  .open-menu {
-    opacity: 1;
-    height: 150px;
-  }
-
-  .closed-menu {
-    opacity: 0;
-    height: 0;
-    padding: 0;
-  }
-
   .nav-content {
-    flex-direction: column;
-    z-index: 100;
-    position: relative;
+    padding: 0.625rem 1rem;
+  }
+
+  .nav-content nav {
+    flex-basis: 100%;
+    overflow: hidden;
     transition: all 0.2s ease-out;
+  }
+
+  .open-menu {
+    max-height: 30rem;
+  }
+
+  /* visibility keeps the hidden links from being tapped or tabbed to */
+  .closed-menu {
+    max-height: 0;
+    visibility: hidden;
   }
 
   .nav-items {
     flex-direction: column;
+    align-items: stretch;
+    padding-top: 0.625rem;
   }
 
+  .nav-items li {
+    padding: 0;
+  }
+
+  .nav-items a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-left: 3px solid transparent;
+  }
+
+  .nav-items .router-link-exact-active {
+    border-color: var(--accent);
+    font-weight: 700;
+  }
 }

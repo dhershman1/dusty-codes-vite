@@ -1,5 +1,52 @@
 # Changelog
 
+## v1.2.0
+
+### New
+
+- Added an Apps page to show off full applications, starting with Con-Goer and Rebloom
+- Added Tangled to socials
+
+### Changed
+
+- Projects is now called Open Source, the url is still `/projects`
+- The footer is no longer fixed to the bottom on desktop, it was covering up text on longer pages
+- Swapped most of our `px` styles over to `rem`, so text follows the browsers font size
+- The timeline on the experience page goes to one side on small screens
+- Rebuilt the mobile menu, making it 10x easier to use and more mobile standard
+- The heading font is now served with the site instead of from Google Fonts
+
+### Fixed
+
+- Link previews and meta tags now work for each page
+- Pages no longer scroll sideways on tablets, small phones, or with larger font sizes
+- The closed mobile menu no longer leaves invisible links over the page
+- Kyanite's stars badge now links to Kyanite
+
+### Chore
+
+- Upgraded to Vite 8, Vue Router 5, and ESLint 10
+- Moved linting over to neostandard
+- Moved vite-svg-loader to the dev dependencies
+
+## v1.1.1
+
+### New
+
+- Added Ruby to skills
+- Added a lint script
+
+### Changed
+
+- Skills and socials now use icons from dev.icons and devicon instead of images and feather icons
+- Updated my work experience
+- Bluesky now links to my dusty.codes profile
+
+### Removed
+
+- Google Analytics
+- Twitter from socials
+
 ## v1.1.0
 
 ### New

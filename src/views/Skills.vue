@@ -153,7 +153,8 @@ figure {
 }
 
 figure img {
-  height: 300px;
+  height: 18.75rem;
+  max-width: 100%;
 }
 
 @media screen and (max-width: 768px) {
@@ -162,7 +163,7 @@ figure img {
   }
 
   figure img {
-    width: 300px;
+    width: 18.75rem;
   }
 }
 </style>

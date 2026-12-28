@@ -56,8 +56,8 @@ const translatedLevel = computed(() => {
 
 <style scoped>
 .progress-circle {
-  height: 150px;
-  width: 150px;
+  height: 9.375rem;
+  width: 9.375rem;
   position: relative;
   display: inline-flex;
   vertical-align: middle;
@@ -71,6 +71,19 @@ const translatedLevel = computed(() => {
   -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
   font-weight: bold;
+}
+
+@media screen and (max-width: 24.1em) {
+  .progress-circle {
+    width: 100%;
+    max-width: 9.375rem;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .progress-circle__info {
+    font-size: 0.875rem;
+  }
 }
 
 .progress-circle__underlay {
