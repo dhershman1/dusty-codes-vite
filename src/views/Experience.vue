@@ -64,7 +64,7 @@
         </div>
       </div>
 
-      <div>
+      <div class="details">
         <div class="panels">
           <div
             v-for="(job, i) in jobs"
@@ -439,6 +439,17 @@ function panelState (i) {
   .rail {
     position: relative;
     overflow-x: auto;
+  }
+
+  /* Shorter jobs leave a gap under their details, so keep the buttons above it */
+  .details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .steps {
+    order: -1;
+    margin: 0 0 1rem;
   }
 
   .rail__track {
