@@ -4,39 +4,81 @@
       Skills
     </h2>
     <figure>
-      <img src="/svgs/percents.svg">
+      <picture>
+        <source
+          srcset="/svgs/progressive-app-dark.svg"
+          media="(prefers-color-scheme: dark)"
+        >
+        <img
+          src="/svgs/progressive-app.svg"
+          alt=""
+        >
+      </picture>
     </figure>
-    <div class="card-container">
-      <card
-        v-for="(skill, i) in skills"
-        :key="i"
-        :go-to-link="skill.link"
+
+    <h3>What I work with most</h3>
+    <ul class="main-skills">
+      <li
+        v-for="skill in mainSkills"
+        :key="skill.name"
+        class="card main-skill"
       >
-        <template #main>
-          <div class="card__img">
+        <span class="skill-icon">
+          <component
+            :is="skill.icon"
+            aria-hidden="true"
+          />
+        </span>
+        <div>
+          <h4>{{ skill.name }}</h4>
+          <p v-if="skill.note">
+            {{ skill.note }}
+          </p>
+          <ul
+            v-else
+            class="projects"
+          >
+            <li
+              v-for="project in skill.projects"
+              :key="project.name"
+            >
+              <a
+                :href="project.url"
+                target="_blank"
+              >{{ project.name }}</a>
+            </li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+
+    <template
+      v-for="group in otherSkills"
+      :key="group.title"
+    >
+      <h3>{{ group.title }}</h3>
+      <ul class="skill-list">
+        <li
+          v-for="skill in group.skills"
+          :key="skill.name"
+          class="card"
+        >
+          <span class="skill-icon">
             <component
               :is="skill.icon"
               aria-hidden="true"
             />
-          </div>
-          <progress-circle :level="skill.level" />
-        </template>
-        <template #text>
-          <div class="txt-center">
-            {{ skill.name }}
-          </div>
-        </template>
-      </card>
-    </div>
+          </span>
+          {{ skill.name }}
+        </li>
+      </ul>
+    </template>
   </section>
 </template>
 
 <script setup>
-import Card from '../components/Card.vue'
-import ProgressCircle from '../components/ProgressCircle.vue'
 import {
   Javascript as JavascriptIcon,
-  Json as JsonIcon,
   Css3 as Css3Icon,
   NodejsIcon,
   _React as ReactIcon,
@@ -55,115 +97,170 @@ import {
 // @dev.icons/vue's Html5 icon renders flat black instead of the brand orange, so sourced from devicon directly
 import Html5Icon from 'devicon/icons/html5/html5-original.svg'
 
-const skills = [
+// Each of these shows projects I have built with it, or a note on where I have used it
+const mainSkills = [
   {
     name: 'JavaScript',
     icon: JavascriptIcon,
-    link: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
-    level: 'expert'
+    projects: [
+      { name: 'Kyanite', url: 'https://github.com/dhershman1/kyanite' },
+      { name: 'Phone Fns', url: 'https://github.com/dhershman1/phone-fns' }
+    ]
   }, {
-    name: 'JSON',
-    icon: JsonIcon,
-    link: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON',
-    level: 'expert'
-  }, {
-    name: 'HTML',
-    icon: Html5Icon,
-    link: 'https://developer.mozilla.org/en-US/docs/Web/HTML',
-    level: 'professional'
-  }, {
-    name: 'CSS',
-    icon: Css3Icon,
-    link: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
-    level: 'professional'
-  }, {
-    name: 'Node.js',
-    icon: NodejsIcon,
-    link: 'https://nodejs.org/',
-    level: 'professional'
-  }, {
-    name: 'React',
-    icon: ReactIcon,
-    link: 'https://react.dev/',
-    level: 'professional'
+    name: 'TypeScript',
+    icon: TypescriptIcon,
+    note: 'Used at Axuall and Activated Insights, and for the type definitions in my open source libraries'
   }, {
     name: 'Vue',
     icon: VuejsIcon,
-    link: 'https://vuejs.org',
-    level: 'professional'
-  }, {
-    name: 'Python',
-    icon: PythonIcon,
-    link: 'https://www.python.org/',
-    level: 'intermediate'
+    projects: [
+      { name: 'This site', url: 'https://github.com/dhershman1/dusty-codes-vite' },
+      { name: 'Vue Debounce', url: 'https://github.com/dhershman1/vue-debounce' }
+    ]
   }, {
     name: 'Elm',
     icon: ElmIcon,
-    link: 'https://elm-lang.org/',
-    level: 'intermediate'
+    projects: [
+      { name: 'Con-Goer', url: 'https://tangled.org/dusty.codes/con-goer' },
+      { name: 'Rebloom', url: 'https://tangled.org/rebloom.tngl.sh/rebloom' }
+    ]
   }, {
-    name: 'Typescript',
-    icon: TypescriptIcon,
-    link: 'https://www.typescriptlang.org/',
-    level: 'intermediate'
+    name: 'Node.js',
+    icon: NodejsIcon,
+    projects: [
+      { name: 'Rebloom\'s API', url: 'https://tangled.org/rebloom.tngl.sh/rebloom' },
+      { name: 'Octoris', url: 'https://github.com/dhershman1/octoris' },
+      { name: 'Tap Junit', url: 'https://github.com/dhershman1/tap-junit' }
+    ]
   }, {
     name: 'PostgreSQL',
     icon: PostgresqlIcon,
-    link: 'https://www.postgresql.org/',
-    level: 'intermediate'
+    projects: [
+      { name: 'Rebloom', url: 'https://tangled.org/rebloom.tngl.sh/rebloom' }
+    ]
+  }
+]
+
+const otherSkills = [
+  {
+    title: 'Also comfortable with',
+    skills: [
+      { name: 'React', icon: ReactIcon },
+      { name: 'Python', icon: PythonIcon },
+      { name: 'Ruby', icon: RubyIcon },
+      { name: 'MySQL', icon: MysqlIcon },
+      { name: 'HTML', icon: Html5Icon },
+      { name: 'CSS', icon: Css3Icon }
+    ]
   }, {
-    name: 'MySQL',
-    icon: MysqlIcon,
-    link: 'https://www.mysql.com/',
-    level: 'intermediate'
-  }, {
-    name: 'Ruby',
-    icon: RubyIcon,
-    link: 'https://www.ruby-lang.org/en/',
-    level: 'studying'
-  }, {
-    name: 'Golang',
-    icon: GoIcon,
-    link: 'https://go.dev/',
-    level: 'studying'
-  }, {
-    name: 'AWS',
-    icon: AwsIcon,
-    link: 'https://aws.amazon.com/',
-    level: 'studying'
-  }, {
-    name: 'Haskell',
-    icon: HaskellIcon,
-    link: 'https://www.haskell.org/',
-    level: 'studying'
-  }, {
-    name: 'Clojure',
-    icon: ClojureIcon,
-    link: 'https://clojure.org/',
-    level: 'studying'
+    title: 'Have explored',
+    skills: [
+      { name: 'Haskell', icon: HaskellIcon },
+      { name: 'Clojure', icon: ClojureIcon },
+      { name: 'Go', icon: GoIcon },
+      { name: 'AWS', icon: AwsIcon }
+    ]
   }
 ]
 </script>
 
 <style scoped>
+.skills {
+  width: 100%;
+  max-width: 62.5rem;
+  margin: 0 auto;
+}
+
 figure {
-  display: block;
-  position: relative;
+  margin: 1rem 0;
   text-align: center;
 }
 
 figure img {
-  height: 18.75rem;
+  height: 14rem;
   max-width: 100%;
 }
 
-@media screen and (max-width: 768px) {
-  figure {
-    margin: 0
-  }
+h3 {
+  font-size: 1.5rem;
+  margin: 2rem 0 1rem;
+}
 
-  figure img {
-    width: 18.75rem;
+h4 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+.main-skill p {
+  margin: 0.25rem 0 0;
+}
+
+/* The icons are made for light backgrounds, so they keep one in dark mode */
+.skill-icon {
+  display: flex;
+  background-color: var(--white);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+
+.skill-icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.main-skills {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.main-skill {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.main-skill .skill-icon svg {
+  width: 4rem;
+  height: 4rem;
+}
+
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+}
+
+.projects a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  text-decoration: underline;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+}
+
+/* Very narrow, or very large text */
+@media screen and (max-width: 17em) {
+  .main-skill {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 </style>

@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.3.0
+
+### New
+
+- Skills I use most now show projects I've built with them, or where I've used them
+- Added a link preview description for the skills page
+
+### Changed
+
+- Skills are now grouped by how I use them instead of rated with progress circles
+- Swapped the skills page graphic for one that fits better, it also has a dark mode version
+
+### Removed
+
+- JSON from skills
+- Links to each skill's own website
+- The progress circle component
+
 ## v1.2.0
 
 ### New
