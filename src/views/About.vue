@@ -28,6 +28,7 @@ figure {
 
 figure img {
   height: 18.75rem;
+  max-width: 100%;
 }
 
 .about__text {

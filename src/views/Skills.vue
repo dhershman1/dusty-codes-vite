@@ -154,6 +154,7 @@ figure {
 
 figure img {
   height: 18.75rem;
+  max-width: 100%;
 }
 
 @media screen and (max-width: 768px) {
