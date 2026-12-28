@@ -51,7 +51,7 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, from) => {
   // This goes through the matched routes from last to first, finding the closest route with a title.
   // e.g., if we have `/some/deep/nested/route` and `/some`, `/deep`, and `/nested` have titles,
   // `/nested`'s will be chosen.
@@ -73,7 +73,7 @@ router.beforeEach((to, from, next) => {
   Array.from(document.querySelectorAll('[data-vue-router-controlled]')).forEach(el => el.parentNode.removeChild(el))
 
   // Skip rendering meta tags if there are none.
-  if (!nearestWithMeta) return next()
+  if (!nearestWithMeta) return
 
   // Turn the meta tag definitions into actual elements in the head.
   nearestWithMeta.meta.metaTags.map(tagDef => {
@@ -90,8 +90,6 @@ router.beforeEach((to, from, next) => {
   })
     // Add the meta tags to the document head.
     .forEach(tag => document.head.appendChild(tag))
-
-  next()
 })
 
 export default router
