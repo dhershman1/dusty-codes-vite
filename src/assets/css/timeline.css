@@ -83,6 +83,7 @@
 
 .timeline-content {
   padding: 0.5rem 0 0 1rem;
+  overflow-wrap: anywhere;
 }
 
 .timeline-content .heading {
@@ -91,6 +92,13 @@
   letter-spacing: 0.0625rem;
   margin-bottom: 0.3125rem;
   text-transform: uppercase;
+}
+
+/* Very narrow, or very large text */
+@media screen and (max-width: 17em) {
+  .timeline-content {
+    hyphens: auto;
+  }
 }
 
 @media (prefers-color-scheme: light) {
