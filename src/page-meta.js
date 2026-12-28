@@ -26,7 +26,7 @@ export const pageMeta = {
   },
   '/experience': {
     title: 'Dusty Codes - Experience',
-    description: defaultDescription
+    description: 'Over 12 years of building software and teaching people to code, with the highlights and stories from each of Dustin Hershman\'s jobs along the way.'
   }
 }
 

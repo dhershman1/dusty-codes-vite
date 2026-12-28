@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.4.0
+
+### New
+
+- The experience page is now an interactive timeline you can click or use your keyboard to move through
+- Every job now has highlights, the tech I used, and a short story from my time there
+- Added a "Show everything" button to the experience page for a plain list of every job, the site remembers which view you picked
+- Added a link preview description for the experience page
+
+### Changed
+
+- Moved Ruby and Python up to the skills I work with most, and added them to the about page
+- Budget Dumpster is now listed under its new name, Dumpsters.com
+- The timeline skips its motion if your device is set to reduce it
+
 ## v1.3.0
 
 ### New
