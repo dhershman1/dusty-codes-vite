@@ -56,8 +56,8 @@ const translatedLevel = computed(() => {
 
 <style scoped>
 .progress-circle {
-  height: 150px;
-  width: 150px;
+  height: 9.375rem;
+  width: 9.375rem;
   position: relative;
   display: inline-flex;
   vertical-align: middle;
