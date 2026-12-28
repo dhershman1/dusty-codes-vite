@@ -11,6 +11,9 @@
 
 - Skills are now grouped by how I use them instead of rated with progress circles
 - Swapped the skills page graphic for one that fits better, it also has a dark mode version
+- Rewrote the about page, with more about what I care about and links to my apps and socials
+- The about page graphic now has a dark mode version
+- Updated the link preview description for the about page
 
 ### Removed
 

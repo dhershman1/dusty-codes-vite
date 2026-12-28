@@ -10,7 +10,7 @@ export const pageMeta = {
   },
   '/about': {
     title: 'Dusty Codes - About',
-    description: 'Dusty Codes is a personal portfolio website of a software engineer, Dustin Hershman. Dustin is a full-stack developer with experience in JavaScript, Node.js, React, Vue, and more.'
+    description: 'Dustin Hershman is a full-stack engineer who builds kind, private, and accessible software, and loves teaching, retro games, and conventions.'
   },
   '/skills': {
     title: 'Dusty Codes - Skills',
