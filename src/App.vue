@@ -49,8 +49,13 @@ function showMenu () {
             </router-link>
           </li>
           <li>
+            <router-link to="/apps">
+              Apps
+            </router-link>
+          </li>
+          <li>
             <router-link to="/projects">
-              Projects
+              Open Source
             </router-link>
           </li>
         </ul>
@@ -94,7 +99,7 @@ main {
 .logo {
   display: inline-block;
   color: var(--accent);
-  font-size: 30px;
+  font-size: 1.875rem;
 }
 
 @media screen and (max-width: 768px) {
