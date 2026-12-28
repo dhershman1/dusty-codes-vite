@@ -19,7 +19,7 @@ header {
 .nav-content {
   display: flex;
   justify-content: space-between;
-  padding: 10px 30px;
+  padding: 0.625rem 1.875rem;
   align-items: center;
 }
 
@@ -30,11 +30,11 @@ header {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .nav-items li {
-  padding: 0 10px;
+  padding: 0 0.625rem;
 }
 
 @media (prefers-color-scheme: light) {
@@ -50,19 +50,19 @@ header {
 @media screen and (max-width: 768px) {
 
   .nav-menu {
-    padding-top: 10px;
+    padding-top: 0.625rem;
     position: absolute;
     width: 100%;
   }
 
   .open-menu {
     opacity: 1;
-    height: 180px;
+    max-height: 30rem;
   }
 
   .closed-menu {
     opacity: 0;
-    height: 0;
+    max-height: 0;
     padding: 0;
   }
 
