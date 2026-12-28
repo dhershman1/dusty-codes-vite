@@ -8,6 +8,13 @@
       <github-icon />
     </a>
     <a
+      href="https://tangled.org/dusty.codes"
+      target="_blank"
+      aria-label="My Tangled Profile"
+    >
+      <tangled-icon />
+    </a>
+    <a
       href="https://www.linkedin.com/in/dustin-hershman/"
       target="_blank"
       aria-label="My LinkedIn Profile"
@@ -27,6 +34,7 @@
 <script setup>
 import { GithubIcon } from '@dev.icons/vue/mono'
 import LinkedinIcon from 'devicon/icons/linkedin/linkedin-original.svg'
+import TangledIcon from '../assets/tangled.svg'
 </script>
 
 <style scoped>
