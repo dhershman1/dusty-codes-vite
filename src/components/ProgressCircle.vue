@@ -73,6 +73,19 @@ const translatedLevel = computed(() => {
   font-weight: bold;
 }
 
+@media screen and (max-width: 24.1em) {
+  .progress-circle {
+    width: 100%;
+    max-width: 9.375rem;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .progress-circle__info {
+    font-size: 0.875rem;
+  }
+}
+
 .progress-circle__underlay {
   stroke: rgba(0, 0, 0, .1);
   z-index: 1;
