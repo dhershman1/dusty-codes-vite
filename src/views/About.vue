@@ -23,7 +23,7 @@
         I got into programming in an unexpected way: teaching myself Java to make Runescape bots and private servers, all in Notepad. I've been hooked ever since.
       </p>
       <p>
-        These days I'm a full-stack engineer with over 12 years of experience, mostly working with JavaScript, TypeScript, Vue, and Node.js. Good friends and learning Haskell got me into functional programming and led me to Elm, which I now use to build my own apps.
+        These days I'm a full-stack engineer with over 12 years of experience, mostly working with JavaScript, TypeScript, Vue, Node.js, Ruby, and Python. Good friends and learning Haskell got me into functional programming and led me to Elm, which I now use to build my own apps.
       </p>
       <p>
         One of those is <a

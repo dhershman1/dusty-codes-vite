@@ -1,21 +1,18 @@
 .timeline {
-  display: flex;
-  flex-direction: column;
+  max-width: 45rem;
+  margin: 1rem auto 0;
+  padding: 0;
+  list-style: none;
 }
 
 .timeline-item {
-  display: flex;
-  width: 50%;
-  align-self: flex-end;
-  flex-direction: row;
   position: relative;
-  margin-left: 2rem;
+  margin-left: 0.5rem;
   padding-bottom: 2rem;
 }
 
 .timeline-item::before {
   content: '';
-  display: block;
   background-color: var(--timeline);
   width: 1px;
   height: 100%;
@@ -24,114 +21,53 @@
   top: 0;
 }
 
-.timeline-item:nth-of-type(2n+1)::before {
-  content: '';
-  display: block;
-  background-color: var(--timeline);
-  width: 1px;
-  height: 100%;
-  position: absolute;
-  top: 0;
-}
-
-.timeline-item:nth-of-type(2n) {
-  align-self: flex-start;
-  flex-direction: row-reverse;
-  margin-left: 0;
-  margin-right: 2em;
-}
-
-.timeline-item:nth-of-type(2n)::before {
-  right: -.5px;
-  left: auto;
-}
-
-.timeline-item:nth-of-type(2n) .timeline-content {
-  padding: 0.5rem 1rem 0 0;
-  text-align: right;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex-basis: 100%;
-}
-
 .timeline-marker {
   position: absolute;
   background: var(--timeline);
   border: 1px solid var(--timeline);
   border-radius: 100%;
-  content: '';
-  display: block;
   transform: translateX(-50%);
   height: 1rem;
-  top: 1.2rem;
+  top: 0.6rem;
   width: 1rem;
 }
 
-.timeline-item:nth-of-type(2n) .timeline-marker {
-  transform: translateX(50%);
-}
-
-.timeline-marker .timeline-icon {
-  position: absolute;
-  left: 0.09rem;
-  top: 0.09rem;
-  font-size: 0.7rem;
-  line-height: 1;
-  color: var(--jet);
-}
-
 .timeline-content {
-  padding: 0.5rem 0 0 1rem;
+  padding: 0.5rem 0 0 1.5rem;
   overflow-wrap: anywhere;
 }
 
 .timeline-content .heading {
-  display: block;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.0625rem;
-  margin-bottom: 0.3125rem;
+  margin: 0 0 0.3125rem;
   text-transform: uppercase;
 }
 
-/* Half the screen is too narrow for long names here, so every entry goes on one side */
-@media screen and (max-width: 22em) {
-  .timeline-item,
-  .timeline-item:nth-of-type(2n) {
-    width: auto;
-    align-self: stretch;
-    flex-direction: row;
-    margin: 0 0 0 0.5rem;
-  }
+.timeline-content h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
 
-  .timeline-item:nth-of-type(2n)::before {
-    left: -.5px;
-    right: auto;
-  }
+.timeline-content .position {
+  font-size: 1rem;
+  margin: 0;
+}
 
-  .timeline-item:nth-of-type(2n) .timeline-marker {
-    transform: translateX(-50%);
-  }
+.timeline-content ul {
+  list-style-type: disc;
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
 
-  .timeline-item:nth-of-type(2n) .timeline-content {
-    padding: 0.5rem 0 0 1rem;
-    text-align: left;
-    align-items: flex-start;
-  }
+.timeline-content ul li {
+  margin-bottom: 0.25rem;
 }
 
 @media (prefers-color-scheme: light) {
-  .timeline-marker .timeline-icon {
-    color: var(--timeline)
-  }
-
   .timeline-marker {
     background: var(--jet);
     border-color: var(--jet);
-  }
-
-  .timeline-item:nth-of-type(2n+1)::before {
-    background-color: var(--jet);
   }
 
   .timeline-item::before {
