@@ -23,6 +23,7 @@
 .landing .brand svg {
   height: 15rem;
   width: 15rem;
+  max-width: 100%;
 }
 
 @media (prefers-color-scheme: light) {
