@@ -6,18 +6,13 @@
 
 - Added an Apps page to show off full applications, starting with Con-Goer and Rebloom
 - Added Tangled to socials
-- Added Ruby to skills
-- Added a lint script
 
 ### Changed
 
 - Projects is now called Open Source, the url is still `/projects`
 - The footer is no longer fixed to the bottom on desktop, it was covering up text on longer pages
-- Skills and socials now use icons from dev.icons and devicon instead of images and feather icons
 - Swapped most of our `px` styles over to `rem`, so text follows the browsers font size
 - The timeline on the experience page goes to one side on small screens
-- Updated my work experience
-- Bluesky now links to my dusty.codes profile
 
 ### Fixed
 
@@ -34,7 +29,18 @@
 
 ## v1.1.1
 
-## Removed
+### New
+
+- Added Ruby to skills
+- Added a lint script
+
+### Changed
+
+- Skills and socials now use icons from dev.icons and devicon instead of images and feather icons
+- Updated my work experience
+- Bluesky now links to my dusty.codes profile
+
+### Removed
 
 - Google Analytics
 - Twitter from socials
