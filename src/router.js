@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import About from './views/About.vue'
+import Apps from './views/Apps.vue'
 import Skills from './views/Skills.vue'
 import Projects from './views/Projects.vue'
 import Experience from './views/Experience.vue'
@@ -22,6 +23,11 @@ const routes = [{
   name: 'skills',
   component: Skills,
   meta: pageMeta['/skills']
+}, {
+  path: '/apps',
+  name: 'apps',
+  component: Apps,
+  meta: pageMeta['/apps']
 }, {
   path: '/projects',
   name: 'Projects',
