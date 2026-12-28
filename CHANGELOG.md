@@ -13,12 +13,13 @@
 - The footer is no longer fixed to the bottom on desktop, it was covering up text on longer pages
 - Swapped most of our `px` styles over to `rem`, so text follows the browsers font size
 - The timeline on the experience page goes to one side on small screens
+- Rebuilt the mobile menu, making it 10x easier to use and more mobile standard
 
 ### Fixed
 
 - Link previews and meta tags now work for each page
 - Pages no longer scroll sideways on tablets, small phones, or with larger font sizes
-- The mobile menu now grows to fit its links
+- The closed mobile menu no longer leaves invisible links over the page
 - Kyanite's stars badge now links to Kyanite
 
 ### Chore
