@@ -14,6 +14,7 @@
 - Swapped most of our `px` styles over to `rem`, so text follows the browsers font size
 - The timeline on the experience page goes to one side on small screens
 - Rebuilt the mobile menu, making it 10x easier to use and more mobile standard
+- The heading font is now served with the site instead of from Google Fonts
 
 ### Fixed
 
