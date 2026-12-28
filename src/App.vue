@@ -84,6 +84,7 @@ function showMenu () {
 
 main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .menu-icon {
