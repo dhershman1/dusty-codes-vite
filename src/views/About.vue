@@ -1,29 +1,62 @@
 <template>
-  <section class="txt-center about">
-    <h2 class="amatic-sc-bold">
+  <section class="about">
+    <h2 class="txt-center amatic-sc-bold">
       About Me
     </h2>
-    <figure class="about__image">
-      <img src="/svgs/code-review.svg">
+    <figure>
+      <picture>
+        <source
+          srcset="/svgs/code-review-dark.svg"
+          media="(prefers-color-scheme: dark)"
+        >
+        <img
+          src="/svgs/code-review.svg"
+          alt=""
+        >
+      </picture>
     </figure>
-    <div class="about__text">
-      <article>
-        <p>Welcome to my personal site!</p>
-        <p>
-          My journey into programming started in an unexpected way, by teaching myself Java to create Runescape bots and private servers, all with the power of Notepad! That early curiosity sparked a lifelong passion for writing code and solving problems. Since then, I've grown into a full-stack developer with over 10 years of experience, primarily working with Node.js, JavaScript, and Python.
-        </p>
-        <p>
-          I'm passionate about creating clean, high-quality code and have a strong interest in functional programming. Whether it's designing APIs, building web applications, or diving into new technologies, I love the challenge of continuously learning and refining my craft.
-        </p>
-        <p>Please take your time to checkout my skills and projects!</p>
-      </article>
-    </div>
+    <article>
+      <p class="about__hello">
+        Hi, I'm Dustin!
+      </p>
+      <p>
+        I got into programming in an unexpected way: teaching myself Java to make Runescape bots and private servers, all in Notepad. I've been hooked ever since.
+      </p>
+      <p>
+        These days I'm a full-stack engineer with over 12 years of experience, mostly working with JavaScript, TypeScript, Vue, and Node.js. Good friends and learning Haskell got me into functional programming and led me to Elm, which I now use to build my own apps.
+      </p>
+      <p>
+        One of those is <a
+          href="https://rebloom.tngl.sh/"
+          target="_blank"
+        >Rebloom</a>, a blogging site for people who make things. It's private by default and built to be accessible, because I think software should be kind to the people using it and take away the worry about what happens to them and their data. Software can make life better, so long as we remember who we write it for.
+      </p>
+      <p>
+        I've also always wanted to teach, and I got to spend three years as an instructor at Case Western Reserve University. I loved helping brand new people find what they enjoy about code, and I lived for the look on their face when it finally clicked.
+      </p>
+      <p>
+        Away from the keyboard, I collect Yu-Gi-Oh and Pokémon cards, along with the retro games and tech I remember from being a kid. If there's a convention nearby, I'm probably there. I even built <a
+          href="https://dhershman.tngl.io/con-goer/"
+          target="_blank"
+        >Con-Goer</a> to keep my spending in check!
+      </p>
+      <p>
+        Take a look at <router-link to="/apps">my apps</router-link> and <router-link to="/projects">open source work</router-link>, or come say hi on <a
+          href="https://bsky.app/profile/dusty.codes"
+          target="_blank"
+        >Bluesky</a> or <a
+          href="https://www.linkedin.com/in/dustin-hershman/"
+          target="_blank"
+        >LinkedIn</a>.
+      </p>
+    </article>
   </section>
 </template>
 
 <style scoped>
 figure {
   margin: 0;
+  text-align: center;
 }
 
 figure img {
@@ -31,30 +64,21 @@ figure img {
   max-width: 100%;
 }
 
-.about__text {
-  display: grid;
-}
-
-.about__text article {
-  width: 50%;
-  justify-self: center;
+article {
+  max-width: 40rem;
+  margin: 0 auto;
 }
 
 .about p {
   font-size: 1rem;
 }
 
-@media screen and (max-width: 768px) {
-  figure {
-    margin: 0
-  }
+.about .about__hello {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
 
-  figure img {
-    width: 18.75rem;
-  }
-
-  .about__text article {
-    width: 100%;
-  }
+.about p a {
+  text-decoration: underline;
 }
 </style>
