@@ -43,6 +43,7 @@
 
 .portfolio .card__main {
   grid-template-columns: 1fr;
+  overflow-wrap: anywhere;
 }
 
 .card__main img {
@@ -67,6 +68,7 @@
 .card__text {
   padding: 1rem;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .portfolio .card__text {
@@ -77,6 +79,36 @@
   .card-container {
       grid-template-columns: 1fr;
     }
+}
+
+/* Skill cards have a minimum size that follows the font size, so these breakpoints use em */
+@media screen and (max-width: 67em) {
+  .skills .card-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media screen and (max-width: 48em) {
+  .skills .card-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 24.1em) {
+  .skills .card__main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .skills .card__main svg {
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 23em) {
+  .skills .card__main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
 }
 
 @media (prefers-color-scheme: light) {
