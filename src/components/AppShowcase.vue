@@ -2,8 +2,8 @@
   <article
     v-motion
     class="showcase"
-    :initial="{ y: 30, opacity: 0 }"
-    :visible-once="{ y: 0, opacity: 1 }"
+    :initial="still ? undefined : { y: 30, opacity: 0 }"
+    :visible-once="still ? undefined : { y: 0, opacity: 1 }"
   >
     <div class="showcase__image">
       <img
@@ -16,7 +16,7 @@
     </div>
     <div class="showcase__details">
       <div class="showcase__title">
-        <h3>{{ app.name }}</h3>
+        <h2>{{ app.name }}</h2>
         <span class="showcase__status">{{ app.status }}</span>
       </div>
       <p class="showcase__tagline">
@@ -62,6 +62,9 @@
 <script setup>
 import { GithubIcon } from '@dev.icons/vue/mono'
 import TangledIcon from '../assets/tangled.svg'
+import { prefersReducedMotion } from '../reduced-motion'
+
+const still = prefersReducedMotion()
 
 const logos = {
   github: GithubIcon,
@@ -106,6 +109,11 @@ defineProps({
   border-radius: 1.5rem;
 }
 
+.showcase__details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .showcase__title {
   display: flex;
   flex-wrap: wrap;
@@ -113,7 +121,7 @@ defineProps({
   gap: 0.75rem;
 }
 
-.showcase__title h3 {
+.showcase__title h2 {
   font-size: 1.75rem;
   margin: 0;
 }

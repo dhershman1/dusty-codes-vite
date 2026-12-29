@@ -1,8 +1,8 @@
 <template>
   <section class="experience">
-    <h2 class="txt-center amatic-sc-bold">
+    <h1 class="page-title txt-center amatic-sc-bold">
       Experience
-    </h2>
+    </h1>
     <div class="view-toggle">
       <button
         type="button"
@@ -51,7 +51,6 @@
             type="button"
             role="tab"
             :class="['rail__job', { 'rail__job--passed': i <= selected }]"
-            :aria-label="`${job.shortName}, ${job.year}`"
             :aria-selected="i === selected"
             :aria-controls="`job-panel-${i}`"
             :tabindex="i === selected ? 0 : -1"
@@ -72,7 +71,6 @@
             :key="job.name"
             role="tabpanel"
             :aria-labelledby="`job-tab-${i}`"
-            :tabindex="i === selected ? 0 : -1"
             :class="['panel', panelState(i)]"
           >
             <job-details :job="job" />
@@ -275,13 +273,6 @@ function panelState (i) {
 .btn__outline[aria-disabled="true"] {
   cursor: default;
   opacity: 0.5;
-}
-
-.btn:focus-visible,
-.rail__job:focus-visible,
-.panel:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .explorer {

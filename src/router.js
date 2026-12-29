@@ -48,7 +48,9 @@ const routes = [{
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
+  // The back button returns to where you were, every other page starts at the top
+  scrollBehavior: (to, from, savedPosition) => savedPosition || { top: 0 }
 })
 
 router.afterEach(({ meta }) => {

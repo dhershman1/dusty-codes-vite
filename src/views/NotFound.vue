@@ -4,9 +4,9 @@
       class="not-found__kitten"
       aria-hidden="true"
     >{{ kitten }}</pre>
-    <h2 class="amatic-sc-bold">
+    <h1 class="page-title amatic-sc-bold">
       404: Page not found
-    </h2>
+    </h1>
     <p>
       Kitten chaos achieved, this page was lost.
     </p>
@@ -34,7 +34,8 @@ const kitten = String.raw`
 .not-found__kitten {
   color: var(--accent);
   display: inline-block;
-  font-size: 2.5rem;
+  /* Never wider than the screen, even with very large text */
+  font-size: min(2.5rem, 14vw);
   line-height: 1.2;
   margin: 0 0 1rem;
   text-align: left;
@@ -47,10 +48,5 @@ const kitten = String.raw`
 
 .not-found .btn {
   display: inline-block;
-}
-
-.not-found .btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 </style>

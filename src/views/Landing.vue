@@ -34,13 +34,14 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import brand from '../assets/brand.svg'
+import { prefersReducedMotion } from '../reduced-motion'
 
 const tagline = 'I build kind, private, and accessible software'
 const typed = ref(0)
 let timer
 
 onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (prefersReducedMotion()) {
     typed.value = tagline.length
     return
   }
@@ -79,11 +80,6 @@ figure img {
   margin-bottom: 2rem;
 }
 
-.landing__cta .btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .btn__outline {
   border-color: currentColor;
   color: inherit;
@@ -102,15 +98,17 @@ figure img {
   visibility: hidden;
 }
 
-/* Positioned so the cursor never takes up space or splits a word */
+/* Positioned so the cursor never takes up space or splits a word. It goes away after 5 blinks,
+   since anything that blinks for longer needs a way to stop it */
 .tagline__typed::after {
-  animation: 1s blink step-end infinite;
+  animation: 1s blink step-end 5 forwards;
   content: '|';
   position: absolute;
 }
 
 @keyframes blink {
-  50% {
+  50%,
+  to {
     opacity: 0;
   }
 }

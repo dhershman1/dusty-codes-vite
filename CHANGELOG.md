@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.6.0
+
+An accessibility pass over the whole site
+
+### New
+
+- Added a "Skip to content" link for keyboard users
+
+### Changed
+
+- Adjusted the coral color and the header so text is easy to read in both light and dark mode
+- The badges on the open source page are now made of real text instead of images, so they can be read out loud and resized
+- The badge numbers now come straight from GitHub and npm
+
+### Fixed
+
+- Screen readers now hear when you move to a new page, and new pages always open at the top
+- Every link and button now shows a clear outline when you reach it with a keyboard
+- Every page now has a proper main heading
+- Pages no longer scroll sideways on phones with very large text
+- Screen readers now hear when a link opens in a new tab, on every page
+- Cards and apps no longer animate in if your device is set to reduce motion
+- The blinking cursor on the home page goes away after a few seconds
+
 ## v1.5.0
 
 ### New

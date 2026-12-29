@@ -42,6 +42,7 @@
 import { onMounted } from 'vue'
 import { useMotion } from '@vueuse/motion'
 import { GithubIcon } from '@dev.icons/vue/mono'
+import { prefersReducedMotion } from '../reduced-motion'
 
 const animation = (i) => ({
   initial: {
@@ -61,6 +62,8 @@ const animation = (i) => ({
 })
 
 onMounted(() => {
+  if (prefersReducedMotion()) return
+
   const mediaItems = document.querySelectorAll('.media-item')
 
   mediaItems.forEach((mediaItem, i) => {
@@ -143,10 +146,5 @@ defineProps({
 
 .btn__outline:hover {
   color: var(--accent);
-}
-
-.btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 </style>

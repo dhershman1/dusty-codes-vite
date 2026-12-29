@@ -1,8 +1,8 @@
 <template>
   <section class="about">
-    <h2 class="txt-center amatic-sc-bold">
+    <h1 class="page-title txt-center amatic-sc-bold">
       About Me
-    </h2>
+    </h1>
     <figure>
       <picture>
         <source
@@ -29,7 +29,7 @@
         One of those is <a
           href="https://rebloom.tngl.sh/"
           target="_blank"
-        >Rebloom</a>, a blogging site for people who make things. It's private by default and built to be accessible, because I think software should be kind to the people using it and take away the worry about what happens to them and their data. Software can make life better, so long as we remember who we write it for.
+        >Rebloom<span class="sr-only"> (opens in a new tab)</span></a>, a blogging site for people who make things. It's private by default and built to be accessible, because I think software should be kind to the people using it and take away the worry about what happens to them and their data. Software can make life better, so long as we remember who we write it for.
       </p>
       <p>
         I've also always wanted to teach, and I got to spend three years as an instructor at Case Western Reserve University. I loved helping brand new people find what they enjoy about code, and I lived for the look on their face when it finally clicked.
@@ -38,16 +38,16 @@
         Away from the keyboard, I collect Yu-Gi-Oh and Pokémon cards, along with the retro games and tech I remember from being a kid. If there's a convention nearby, I'm probably there. I even built <a
           href="https://dhershman.tngl.io/con-goer/"
           target="_blank"
-        >Con-Goer</a> to keep my spending in check!
+        >Con-Goer<span class="sr-only"> (opens in a new tab)</span></a> to keep my spending in check!
       </p>
       <p>
         Take a look at <router-link to="/apps">my apps</router-link> and <router-link to="/projects">open source work</router-link>, or come say hi on <a
           href="https://bsky.app/profile/dusty.codes"
           target="_blank"
-        >Bluesky</a> or <a
+        >Bluesky<span class="sr-only"> (opens in a new tab)</span></a> or <a
           href="https://www.linkedin.com/in/dustin-hershman/"
           target="_blank"
-        >LinkedIn</a>.
+        >LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.
       </p>
     </article>
   </section>
