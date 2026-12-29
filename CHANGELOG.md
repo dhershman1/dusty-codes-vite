@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.7.1
+
+### Fixed
+
+- Link previews now include each page's address, which some apps look for
+- Previews saved by apps before the new image now load it, instead of showing nothing
+
 ## v1.7.0
 
 ### New
