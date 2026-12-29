@@ -9,6 +9,7 @@ const route = useRoute()
 const showMobile = ref(false)
 const menuButton = ref(null)
 const main = ref(null)
+const heartBurst = ref(null)
 
 function toggleMenu () {
   showMobile.value = !showMobile.value
@@ -121,10 +122,13 @@ watch(() => route.name, (name, previousName) => {
     </main>
     <footer>
       <p>
-        Made with <span
+        Made with <button
+          type="button"
           class="heart"
-          aria-hidden="true"
-        >&lt;3</span><span class="sr-only">love</span> by <a
+          @click="heartBurst.burst('+1 love')"
+        >
+          <span aria-hidden="true">&lt;3</span><span class="sr-only">love (send hearts)</span>
+        </button> by <a
           class="link"
           href="https://github.com/dhershman1"
           target="_blank"
@@ -132,7 +136,7 @@ watch(() => route.name, (name, previousName) => {
       </p>
       <socials />
     </footer>
-    <heart-burst />
+    <heart-burst ref="heartBurst" />
   </div>
 </template>
 
@@ -167,14 +171,21 @@ watch(() => route.name, (name, previousName) => {
   text-decoration: underline;
 }
 
+/* The padding makes it easier to tap, and the margin keeps that from spacing out the sentence */
 .heart {
+  background: none;
+  border: none;
   color: var(--accent);
-  display: inline-block;
+  cursor: pointer;
+  font: inherit;
   font-weight: 700;
+  margin: -0.25rem -0.375rem;
+  padding: 0.25rem 0.375rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .heart:hover {
+  .heart:hover,
+  .heart:focus-visible {
     animation: heartbeat 1s ease-in-out infinite;
   }
 }

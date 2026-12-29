@@ -1,10 +1,10 @@
 <template>
   <div>
     <p
-      :class="['lives', { 'lives--shown': hearts.length }]"
+      :class="['message', { 'message--shown': message }]"
       role="status"
     >
-      {{ hearts.length ? '+30 lives' : '' }}
+      {{ message }}
     </p>
     <div
       class="hearts"
@@ -29,6 +29,7 @@ const heartCount = 40
 const burstTime = 5000
 
 const hearts = ref([])
+const message = ref('')
 let recentKeys = []
 let timer
 
@@ -36,7 +37,10 @@ function between (min, max) {
   return min + Math.random() * (max - min)
 }
 
-function burst () {
+function burst (text) {
+  // One at a time, so clicking over and over doesn't pile them up
+  if (hearts.value.length) return
+
   const startedAt = Date.now()
 
   hearts.value = Array.from({ length: heartCount }, (_, i) => ({
@@ -51,9 +55,10 @@ function burst () {
     }
   }))
 
-  clearTimeout(timer)
+  message.value = text
   timer = setTimeout(() => {
     hearts.value = []
+    message.value = ''
   }, burstTime)
 }
 
@@ -63,8 +68,11 @@ function onKeydown ({ key }) {
 
   recentKeys = [...recentKeys, key.toLowerCase()].slice(-code.length)
 
-  if (recentKeys.join() === code.join()) burst()
+  if (recentKeys.join() === code.join()) burst('+30 lives')
 }
+
+// The heart in the footer sets this off too
+defineExpose({ burst })
 
 onMounted(() => window.addEventListener('keydown', onKeydown))
 
@@ -91,7 +99,7 @@ onUnmounted(() => {
   top: 100%;
 }
 
-.lives {
+.message {
   left: 50%;
   margin: 0;
   pointer-events: none;
@@ -101,7 +109,7 @@ onUnmounted(() => {
   z-index: 101;
 }
 
-.lives--shown {
+.message--shown {
   background-color: var(--jet);
   border: 2px solid var(--accent);
   border-radius: 0.375rem;
