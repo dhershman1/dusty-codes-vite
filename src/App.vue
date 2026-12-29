@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import HeartBurst from './components/HeartBurst.vue'
 import Socials from './components/Socials.vue'
 import brand from './assets/brand.svg'
 
@@ -93,7 +94,10 @@ watch(() => route.path, closeMenu)
     </main>
     <footer>
       <p>
-        Made With ❤️ by <a
+        Made with <span
+          class="heart"
+          aria-hidden="true"
+        >&lt;3</span><span class="sr-only">love</span> by <a
           class="link"
           href="https://github.com/dhershman1"
           target="_blank"
@@ -101,12 +105,39 @@ watch(() => route.path, closeMenu)
       </p>
       <socials />
     </footer>
+    <heart-burst />
   </div>
 </template>
 
 <style scoped>
 .blinking-cursor {
   color: var(--lightgrey);
+}
+
+.heart {
+  color: var(--accent);
+  display: inline-block;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heart:hover {
+    animation: heartbeat 1s ease-in-out infinite;
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  30%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+
+  15%,
+  45% {
+    transform: scale(1.35);
+  }
 }
 
 main {

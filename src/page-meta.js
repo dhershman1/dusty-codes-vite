@@ -27,6 +27,11 @@ export const pageMeta = {
   '/experience': {
     title: 'Dusty Codes - Experience',
     description: 'Over 12 years of building software and teaching people to code, with the highlights and stories from each of Dustin Hershman\'s jobs along the way.'
+  },
+  // Becomes 404.html, which netlify.toml serves for any url without a page
+  '/404': {
+    title: 'Dusty Codes - Page Not Found',
+    description: 'A kitten pushed some buttons and this page closed.'
   }
 }
 
