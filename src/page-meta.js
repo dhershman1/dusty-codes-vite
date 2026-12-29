@@ -22,7 +22,7 @@ export const pageMeta = {
   },
   '/projects': {
     title: 'Dusty Codes - Open Source',
-    description: defaultDescription
+    description: 'Open source JavaScript libraries and tools by Dustin Hershman, including Vue Debounce, Tap Junit, Phone Fns, and Kyanite.'
   },
   '/experience': {
     title: 'Dusty Codes - Experience',
