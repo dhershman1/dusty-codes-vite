@@ -8,6 +8,7 @@ import brand from './assets/brand.svg'
 const route = useRoute()
 const showMobile = ref(false)
 const menuButton = ref(null)
+const main = ref(null)
 
 function toggleMenu () {
   showMobile.value = !showMobile.value
@@ -24,12 +25,34 @@ function escapeMenu () {
   menuButton.value.focus()
 }
 
+function skipToContent () {
+  main.value.focus()
+}
+
 // Covers the logo and the back button, not only the menu links
-watch(() => route.path, closeMenu)
+watch(() => route.name, (name, previousName) => {
+  closeMenu()
+
+  // The browser already handles focus when the site first loads
+  if (!previousName) return
+
+  // Tells screen readers about the new page, and starts keyboard users at the top of it
+  const heading = main.value.querySelector('h1')
+
+  heading.tabIndex = -1
+  heading.focus({ preventScroll: true })
+}, { flush: 'post' })
 </script>
 
 <template>
   <div class="grid">
+    <a
+      class="skip-link"
+      href="#main"
+      @click.prevent="skipToContent"
+    >
+      Skip to content
+    </a>
     <header @keydown.esc="escapeMenu">
       <div class="nav-content">
         <div class="logo">
@@ -89,7 +112,11 @@ watch(() => route.path, closeMenu)
         </nav>
       </div>
     </header>
-    <main>
+    <main
+      id="main"
+      ref="main"
+      tabindex="-1"
+    >
       <router-view />
     </main>
     <footer>
@@ -101,7 +128,7 @@ watch(() => route.path, closeMenu)
           class="link"
           href="https://github.com/dhershman1"
           target="_blank"
-        >Dustin Hershman</a>
+        >Dustin Hershman<span class="sr-only"> (opens in a new tab)</span></a>
       </p>
       <socials />
     </footer>
@@ -112,6 +139,32 @@ watch(() => route.path, closeMenu)
 <style scoped>
 .blinking-cursor {
   color: var(--lightgrey);
+}
+
+.skip-link {
+  background-color: var(--jet);
+  border-radius: 0.375rem;
+  color: var(--white);
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  position: absolute;
+  top: 1rem;
+  transition: none;
+  z-index: 10;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Color alone isn't enough to tell a link apart from the text around it */
+.link {
+  text-decoration: underline;
 }
 
 .heart {

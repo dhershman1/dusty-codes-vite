@@ -1,8 +1,8 @@
 <template>
   <section class="skills">
-    <h2 class="txt-center amatic-sc-bold">
+    <h1 class="page-title txt-center amatic-sc-bold">
       Skills
-    </h2>
+    </h1>
     <figure>
       <picture>
         <source
@@ -16,7 +16,7 @@
       </picture>
     </figure>
 
-    <h3>What I work with most</h3>
+    <h2>What I work with most</h2>
     <ul class="main-skills">
       <li
         v-for="skill in mainSkills"
@@ -30,7 +30,7 @@
           />
         </span>
         <div>
-          <h4>{{ skill.name }}</h4>
+          <h3>{{ skill.name }}</h3>
           <p v-if="skill.note">
             {{ skill.note }}
           </p>
@@ -45,7 +45,7 @@
               <a
                 :href="project.url"
                 target="_blank"
-              >{{ project.name }}</a>
+              >{{ project.name }}<span class="sr-only"> (opens in a new tab)</span></a>
             </li>
           </ul>
         </div>
@@ -56,7 +56,7 @@
       v-for="group in otherSkills"
       :key="group.title"
     >
-      <h3>{{ group.title }}</h3>
+      <h2>{{ group.title }}</h2>
       <ul class="skill-list">
         <li
           v-for="skill in group.skills"
@@ -164,7 +164,7 @@ const otherSkills = [
       { name: 'Haskell', icon: HaskellIcon },
       { name: 'Clojure', icon: ClojureIcon },
       { name: 'Go', icon: GoIcon },
-      { name: 'AWS', icon: AwsIcon }
+      { name: 'Amazon Web Services (AWS)', icon: AwsIcon }
     ]
   }
 ]
@@ -187,12 +187,12 @@ figure img {
   max-width: 100%;
 }
 
-h3 {
+h2 {
   font-size: 1.5rem;
   margin: 2rem 0 1rem;
 }
 
-h4 {
+h3 {
   font-size: 1.25rem;
   margin: 0;
 }
@@ -200,6 +200,11 @@ h4 {
 ul {
   margin: 0;
   padding: 0;
+}
+
+/* Lets long names wrap on small screens with very large text */
+.card {
+  overflow-wrap: anywhere;
 }
 
 .main-skill p {

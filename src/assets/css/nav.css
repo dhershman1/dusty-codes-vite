@@ -1,6 +1,8 @@
+/* The header is light in dark mode and dark in light mode, so its accent is swapped too */
 header {
+  --accent: var(--accent-on-light);
+
   background-color: var(--lightgrey);
-  opacity: .8;
 }
 
 .nav-items a {
@@ -41,6 +43,8 @@ header {
 
 @media (prefers-color-scheme: light) {
   header {
+    --accent: var(--accent-on-dark);
+
     background-color: var(--jet);
   }
 

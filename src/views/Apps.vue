@@ -1,8 +1,8 @@
 <template>
   <section class="apps">
-    <h2 class="txt-center amatic-sc-bold">
+    <h1 class="page-title txt-center amatic-sc-bold">
       Applications
-    </h2>
+    </h1>
     <app-showcase
       v-for="app in apps"
       :key="app.name"

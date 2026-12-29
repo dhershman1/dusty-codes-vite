@@ -3,28 +3,28 @@
     <a
       href="https://github.com/dhershman1"
       target="_blank"
-      aria-label="My Github Profile"
+      aria-label="My Github Profile (opens in a new tab)"
     >
       <github-icon />
     </a>
     <a
       href="https://tangled.org/dusty.codes"
       target="_blank"
-      aria-label="My Tangled Profile"
+      aria-label="My Tangled Profile (opens in a new tab)"
     >
       <tangled-icon />
     </a>
     <a
       href="https://www.linkedin.com/in/dustin-hershman/"
       target="_blank"
-      aria-label="My LinkedIn Profile"
+      aria-label="My LinkedIn Profile (opens in a new tab)"
     >
       <linkedin-icon />
     </a>
     <a
       href="https://bsky.app/profile/dusty.codes"
       target="_blank"
-      aria-label="My BlueSky Profile"
+      aria-label="My BlueSky Profile (opens in a new tab)"
     >
       <span aria-hidden="true">@</span>
     </a>

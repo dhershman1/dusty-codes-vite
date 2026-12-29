@@ -78,11 +78,6 @@ function onDebounced () {
   opacity: 0.7;
 }
 
-.demo__input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .demo__counts {
   display: flex;
   flex-wrap: wrap;

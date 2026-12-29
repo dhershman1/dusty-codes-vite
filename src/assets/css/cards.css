@@ -1,9 +1,9 @@
 .card-container {
-  margin-top: 1rem;
   display: grid;
   gap: 1rem;
-  grid-template-columns: 1fr 1fr 1fr;
-  max-width: fit-content;
+  /* Three columns at most, and fewer when there's no room for them, like with very large text */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(14rem, (100% - 2rem) / 3)), 1fr));
+  max-width: 64rem;
   margin: 0 auto;
 }
 
@@ -53,7 +53,7 @@
   box-sizing: border-box;
 }
 
-/* Keeps the badges lined up when summaries are different lengths */
+/* Keeps the stats lined up when summaries are different lengths */
 .portfolio .card {
   display: flex;
   flex-direction: column;

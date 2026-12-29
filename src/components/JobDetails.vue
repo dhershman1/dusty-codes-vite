@@ -3,7 +3,7 @@
     <p class="heading">
       {{ job.date }}
     </p>
-    <h3>{{ job.name }}</h3>
+    <h2>{{ job.name }}</h2>
     <p class="position">
       {{ job.position }}
     </p>

@@ -2,7 +2,6 @@
   padding: 0.2rem 1rem;
   border-radius: 0.375rem;
   font-size: 1rem;
-  outline: none;
   font-weight: 400;
   text-align: center;
   border: 1px solid transparent;
@@ -25,7 +24,7 @@
 }
 
 .btn__primary {
-  color: var(--white);
+  color: var(--jet);
   background-color: var(--accent);
   box-shadow: var(--shadow);
 }

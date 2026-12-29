@@ -3,8 +3,11 @@
   --jet: hsl(120, 1%, 17%);
   --dark: hsl(208, 37%, 20%);
   --secondary: hsl(245, 17%, 29%);
-  --accent: hsl(0, 100%, 69%);
-  --dark-accent: hsl(8, 49%, 51%);
+  /* Coral needs a lighter and a darker version to stay readable as text on both backgrounds */
+  --accent-on-dark: hsl(0, 100%, 73%);
+  --accent-on-light: hsl(0, 65%, 47%);
+  --accent: var(--accent-on-dark);
+  --dark-accent: hsl(8, 49%, 45%);
   --shadow: hsla(0, 0%, 0%, 0.13);
   --lightgrey: hsl(60, 3%, 93%);
   --timeline: hsl(0, 0%, 86%);
@@ -48,6 +51,17 @@ ul {
   list-style-type: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* These only get focus from the skip link and page changes, they aren't controls */
+main:focus,
+h1:focus {
+  outline: none;
+}
+
 a {
   transition: all ease 0.2s;
   text-decoration: none;
@@ -59,7 +73,6 @@ h1 {
 }
 
 h2 {
-  color: var(--lightgrey);
   margin: 0;
 }
 
@@ -67,9 +80,8 @@ h1.amatic-sc-bold {
   font-size: 3.75rem;
 }
 
-h2.amatic-sc-bold {
+h1.page-title {
   font-size: 3.125rem;
-  color: var(--accent);
 }
 
 p {
@@ -119,6 +131,8 @@ footer {
 
 @media (prefers-color-scheme: light) {
   :root {
+    --accent: var(--accent-on-light);
+
     color: var(--dark);
     background-color: var(--lightgrey);
   }
@@ -130,10 +144,6 @@ footer {
   .logo a:hover {
     color: var(--lightgrey);
   }
-
-  h2 {
-    color: var(--dark);
-  }
 }
 
 @media screen and (max-width: 768px) {
@@ -141,7 +151,7 @@ footer {
     font-size: 2.5rem;
   }
 
-  h2.amatic-sc-bold {
+  h1.page-title {
     font-size: 1.875rem;
   }
 
