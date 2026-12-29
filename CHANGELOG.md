@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.6.1
+
+### Changed
+
+- Links to the site now show a proper preview image, with an ASCII logo and a certain kitten, now in loaf form
+- The kitten on the 404 page now has its real colors, orange and white
+
 ## v1.6.0
 
 An accessibility pass over the whole site
