@@ -3,6 +3,12 @@
   functions = "netlify/functions"
   publish = "dist"
 
+# The link preview image used to live here, and apps can hold on to the old address
+[[redirects]]
+  from = "/ogimage.png"
+  to = "/link-preview.png"
+  status = 301
+
 [[redirects]]
   from = "/*"
   to = "/404.html"
