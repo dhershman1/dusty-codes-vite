@@ -1,9 +1,5 @@
 <template>
-  <!-- Counting on the wrapper lets v-debounce hear each keystroke before the count re-renders the input -->
-  <div
-    class="demo"
-    @input="changes++"
-  >
+  <div class="demo">
     <label for="debounce-demo">Try it, type something</label>
     <input
       id="debounce-demo"
@@ -13,6 +9,7 @@
       type="text"
       autocomplete="off"
       placeholder="Type quickly, then stop"
+      @input="changes++"
     >
     <dl class="demo__counts">
       <div>
