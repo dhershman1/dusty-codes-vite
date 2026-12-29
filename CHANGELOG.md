@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.7.0
+
+### New
+
+- The heart in the footer is now a button, give it a click
+
 ## v1.6.1
 
 ### Changed
