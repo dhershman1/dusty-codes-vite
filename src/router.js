@@ -6,6 +6,7 @@ import Skills from './views/Skills.vue'
 import Projects from './views/Projects.vue'
 import Experience from './views/Experience.vue'
 import Landing from './views/Landing.vue'
+import NotFound from './views/NotFound.vue'
 import { getMetaTags, pageMeta } from './page-meta'
 
 const routes = [{
@@ -38,6 +39,11 @@ const routes = [{
   name: 'experience',
   component: Experience,
   meta: pageMeta['/experience']
+}, {
+  path: '/:path(.*)*',
+  name: 'not-found',
+  component: NotFound,
+  meta: pageMeta['/404']
 }]
 
 const router = createRouter({
@@ -46,9 +52,6 @@ const router = createRouter({
 })
 
 router.afterEach(({ meta }) => {
-  // Unknown urls match no route, so there is nothing to update
-  if (!meta.title) return
-
   document.title = meta.title
 
   Object.entries(getMetaTags(meta)).forEach(([key, content]) => {

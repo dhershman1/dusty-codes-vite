@@ -7,16 +7,23 @@
       <h1 class="amatic-sc-bold">
         Hi, I'm Dustin Hershman
       </h1>
-      <span class="typed-text">
-        {{ typedText }}
-      </span>
-      <span class="blinking-cursor">|</span>
+      <p class="tagline">
+        <span class="sr-only">{{ tagline }}</span>
+        <!-- The untyped part is there but hidden, so the text doesn't move around as it types -->
+        <span aria-hidden="true"><span class="tagline__typed">{{ tagline.slice(0, typed) }}</span><span class="tagline__rest">{{ tagline.slice(typed) }}</span></span>
+      </p>
       <div class="landing__cta">
         <router-link
-          to="/projects"
+          to="/apps"
           class="btn btn__primary btn--lg"
         >
-          Check out my open source work
+          See my apps
+        </router-link>
+        <router-link
+          to="/projects"
+          class="btn btn__outline btn--lg"
+        >
+          Open source
         </router-link>
       </div>
     </div>
@@ -24,42 +31,28 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import brand from '../assets/brand.svg'
 
-let idx = 1
-let isAdding = true
-const typedText = ref('')
-
-function typeAnimation (textToType) {
-  setTimeout(function () {
-    // set the text of typeText to a substring of
-    // the textToType using idx.
-    typedText.value = textToType.slice(0, idx)
-    if (isAdding) {
-      // adding text
-      if (idx > textToType.length) {
-        // no more text to add
-        isAdding = false
-        // break: wait 2s before playing again
-        setTimeout(function () {
-          typeAnimation(textToType)
-        }, 2000)
-        return
-      } else {
-        // increment idx by 1
-        idx++
-      }
-    }
-    // call itself
-    typeAnimation(textToType)
-  }, 120)
-}
+const tagline = 'I build kind, private, and accessible software'
+const typed = ref(0)
+let timer
 
 onMounted(() => {
-  typeAnimation('A Fullstack Software Engineer')
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typed.value = tagline.length
+    return
+  }
+
+  timer = setInterval(() => {
+    typed.value++
+
+    if (typed.value === tagline.length) clearInterval(timer)
+  }, 75)
 })
+
+onUnmounted(() => clearInterval(timer))
 </script>
 
 <style scoped>
@@ -78,32 +71,53 @@ figure img {
 }
 
 .landing__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
   margin-top: 2rem;
   margin-bottom: 2rem;
 }
 
-.typed-text {
-  font-size: 1.125rem;
+.landing__cta .btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-.blinking-cursor {
+.btn__outline {
+  border-color: currentColor;
+  color: inherit;
+}
+
+.btn__outline:hover {
+  color: var(--accent);
+}
+
+.tagline {
   font-size: 1.125rem;
-  -webkit-animation: 1s blink step-end infinite;
-  -moz-animation: 1s blink step-end infinite;
-  -ms-animation: 1s blink step-end infinite;
-  -o-animation: 1s blink step-end infinite;
+  margin: 0;
+}
+
+.tagline__rest {
+  visibility: hidden;
+}
+
+/* Positioned so the cursor never takes up space or splits a word */
+.tagline__typed::after {
   animation: 1s blink step-end infinite;
+  content: '|';
+  position: absolute;
 }
 
 @keyframes blink {
-
-  from,
-  to {
-    color: var(--lightgrey);
-  }
-
   50% {
-    color: var(--jet);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagline__typed::after {
+    content: none;
   }
 }
 

@@ -1,5 +1,33 @@
 # Changelog
 
+## v1.5.0
+
+### New
+
+- You can now try Vue Debounce right on the open source page, type in the box to see how often your code would run
+- Added Pinet to the open source page
+- Added a link preview description for the open source page
+- Added a page for addresses that don't exist, blame the kitten
+- Added a couple of surprises for the curious, check out that console
+
+### Changed
+
+- The open source page now lists my most downloaded libraries first, with clearer summaries
+- Swapped the icons on the open source cards for "View source" and "Docs" buttons
+- The home page has a new tagline, and buttons for both my apps and my open source work
+- The home page tagline shows up right away if your device is set to reduce motion
+- The heart in the footer is now a proper `<3`, hover over it to see it beat
+
+### Fixed
+
+- The typing animation on the home page now stops when it's done, instead of running in the background
+- The open source badges now say what they are to screen readers
+- Addresses that don't exist now tell browsers and search engines so, instead of loading an empty page
+
+### Removed
+
+- Vue Color Detect is no longer listed on the open source page
+
 ## v1.4.0
 
 ### New

@@ -18,14 +18,6 @@
   border-radius: 0.125rem;
 }
 
-.card__actions {
-  display: grid;
-  grid-auto-flow: column;
-  padding: 0.5rem;
-  justify-content: end;
-  gap: 0.2rem;
-}
-
 .card__main {
   align-items: center;
   display: grid;
@@ -55,23 +47,20 @@
   height: 6.25rem;
 }
 
-.card__actions svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.card__actions span {
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
 .card__text {
   padding: 1rem;
   width: 100%;
   box-sizing: border-box;
 }
 
+/* Keeps the badges lined up when summaries are different lengths */
+.portfolio .card {
+  display: flex;
+  flex-direction: column;
+}
+
 .portfolio .card__text {
+  margin-top: auto;
   text-align: left;
 }
 

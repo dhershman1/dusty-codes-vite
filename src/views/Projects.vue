@@ -5,15 +5,15 @@
     </h2>
     <div class="card-container">
       <card
-        v-for="(lib, i) in projects"
-        :key="i"
-        :go-to-link="lib.link"
+        v-for="lib in projects"
+        :key="lib.repo"
+        :name="lib.name"
+        :source-link="`https://github.com/dhershman1/${lib.repo}`"
         :doc-link="lib.doc"
-        :icon="lib.icon"
       >
         <template #main>
           <div class="project-name">
-            <h2>{{ lib.name }}</h2>
+            <h3>{{ lib.name }}</h3>
             <p class="summary">
               {{ lib.summary }}
             </p>
@@ -21,14 +21,24 @@
         </template>
         <template #text>
           <a
-            v-for="(b, j) in lib.badges"
-            :key="j"
-            :href="b.link"
+            v-for="badge in getBadges(lib)"
+            :key="badge.link"
+            :href="badge.link"
             target="_blank"
             class="badge"
           >
-            <img :src="b.badge">
+            <img
+              :src="badge.src"
+              :alt="badge.alt"
+              height="20"
+            >
           </a>
+        </template>
+        <template
+          v-if="lib.demo"
+          #demo
+        >
+          <component :is="lib.demo" />
         </template>
       </card>
     </div>
@@ -37,85 +47,52 @@
 
 <script setup>
 import Card from '../components/Card.vue'
+import DebounceDemo from '../components/DebounceDemo.vue'
 
+// Most downloaded first. repo is the name on both GitHub and npm
 const projects = [
   {
-    name: 'Kyanite',
-    summary: 'A light weight functional JavaScript library that only depends on itself.',
-    link: 'https://github.com/dhershman1/kyanite',
-    doc: 'https://kyanite.dusty.codes',
-    icon: 'github',
-    badges: [{
-      badge: 'https://img.shields.io/github/stars/dhershman1/kyanite?style=flat-square',
-      link: 'https://github.com/dhershman1/kyanite'
-    }, {
-      badge: 'https://img.shields.io/npm/dm/kyanite.svg?style=flat-square',
-      link: 'https://www.npmjs.com/package/kyanite'
-    }]
-  }, {
     name: 'Vue Debounce',
-    summary: 'A simple to use directive for debounce solutions.',
-    link: 'https://github.com/dhershman1/vue-debounce',
-    icon: 'github',
-    badges: [{
-      badge: 'https://img.shields.io/github/stars/dhershman1/vue-debounce?style=flat-square',
-      link: 'https://github.com/dhershman1/vue-debounce'
-    }, {
-      badge: 'https://img.shields.io/npm/dm/vue-debounce.svg?style=flat-square',
-      link: 'https://www.npmjs.com/package/vue-debounce'
-    }]
+    repo: 'vue-debounce',
+    summary: 'A Vue directive that waits until someone stops typing before running your code.',
+    demo: DebounceDemo
   }, {
     name: 'Tap Junit',
-    summary: 'Silly small, silly easy junit output formatter for tap.',
-    link: 'https://github.com/dhershman1/tap-junit',
-    icon: 'github',
-    badges: [{
-      badge: 'https://img.shields.io/github/stars/dhershman1/tap-junit?style=flat-square',
-      link: 'https://github.com/dhershman1/tap-junit'
-    }, {
-      badge: 'https://img.shields.io/npm/dm/tap-junit.svg?style=flat-square',
-      link: 'https://www.npmjs.com/package/tap-junit'
-    }]
+    repo: 'tap-junit',
+    summary: 'Turns TAP test results into JUnit reports that CI tools like Jenkins, GitLab, and GitHub Actions can read.'
   }, {
     name: 'Phone Fns',
-    summary: 'A small, modern, and functional phone number library.',
-    link: 'https://github.com/dhershman1/phone-fns',
-    doc: 'https://phone-fns.dusty.codes',
-    icon: 'github',
-    badges: [{
-      badge: 'https://img.shields.io/github/stars/dhershman1/phone-fns?style=flat-square',
-      link: 'https://github.com/dhershman1/phone-fns'
-    }, {
-      badge: 'https://img.shields.io/npm/dm/phone-fns.svg?style=flat-square',
-      link: 'https://www.npmjs.com/package/phone-fns'
-    }]
+    repo: 'phone-fns',
+    summary: 'A small, functional library for working with phone numbers in JavaScript.',
+    doc: 'https://phone-fns.dusty.codes'
+  }, {
+    name: 'Kyanite',
+    repo: 'kyanite',
+    summary: 'A lightweight functional JavaScript library that only depends on itself.',
+    doc: 'https://kyanite.dusty.codes'
+  }, {
+    name: 'Pinet',
+    repo: 'pinet',
+    summary: 'A documentation template that turns JSDoc comments into a website.'
   }, {
     name: 'Randoscando',
-    summary: 'A simple library for seed based predictable randomness.',
-    link: 'https://github.com/dhershman1/randoscando',
-    doc: 'https://randoscando.dusty.codes',
-    icon: 'github',
-    badges: [{
-      badge: 'https://img.shields.io/github/stars/dhershman1/randoscando?style=flat-square',
-      link: 'https://github.com/dhershman1/randoscando'
-    }, {
-      badge: 'https://img.shields.io/npm/dm/randoscando.svg?style=flat-square',
-      link: 'https://www.npmjs.com/package/randoscando'
-    }]
-  }, {
-    name: 'Vue Color Detect',
-    summary: 'A simple hook for detecting the color scheme a users browser is in.',
-    link: 'https://github.com/dhershman1/vue-color-detect',
-    icon: 'github',
-    badges: [{
-      badge: 'https://img.shields.io/github/stars/dhershman1/vue-color-detect?style=flat-square',
-      link: 'https://github.com/dhershman1/vue-color-detect'
-    }, {
-      badge: 'https://img.shields.io/npm/dm/vue-color-detect.svg?style=flat-square',
-      link: 'https://www.npmjs.com/package/vue-color-detect'
-    }]
+    repo: 'randoscando',
+    summary: 'Random results you can repeat, by starting from the same seed.',
+    doc: 'https://randoscando.dusty.codes'
   }
 ]
+
+function getBadges ({ name, repo }) {
+  return [{
+    alt: `${name} stars on GitHub`,
+    src: `https://img.shields.io/github/stars/dhershman1/${repo}?style=flat-square`,
+    link: `https://github.com/dhershman1/${repo}`
+  }, {
+    alt: `${name} monthly downloads on npm`,
+    src: `https://img.shields.io/npm/dm/${repo}.svg?style=flat-square`,
+    link: `https://www.npmjs.com/package/${repo}`
+  }]
+}
 </script>
 
 <style scoped>
@@ -125,8 +102,9 @@ const projects = [
 .badge:last-child {
   padding-right: 0;
 }
-.cards {
-  margin-top: 1rem;
+.project-name h3 {
+  font-size: 1.5rem;
+  margin: 0;
 }
 .summary {
   max-width: 18.75rem;
