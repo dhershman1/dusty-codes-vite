@@ -129,7 +129,7 @@ const mainSkills = [
     icon: NodejsIcon,
     projects: [
       { name: 'Rebloom\'s API', url: 'https://tangled.org/rebloom.tngl.sh/rebloom' },
-      { name: 'Octoris', url: 'https://github.com/dhershman1/octoris' },
+      { name: 'Octoris', url: 'https://github.com/octoris/core' },
       { name: 'Tap Junit', url: 'https://github.com/dhershman1/tap-junit' }
     ]
   }, {
